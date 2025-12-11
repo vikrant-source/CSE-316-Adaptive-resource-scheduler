@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Resource Scheduler</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <h1>Adaptive Resource Allocation Simulator</h1>
+          <p>
+            Hybrid CPU scheduling + working-set memory management for multiprogramming workloads.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="startBtn" class="primary">Start</button>
+          <button id="stopBtn" class="danger">Stop</button>
+        </div>
+      </header>
+
+      <section class="grid two">
+        <article class="card">
+          <h2>CPU Utilization</h2>
+          <div style="position: relative; height: 200px;">
+            <canvas id="cpuChart"></canvas>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Memory Allocation</h2>
+          <div style="position: relative; height: 200px;">
+            <canvas id="memoryChart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid three">
+        <article class="card">
+          <h2>Create Process</h2>
+          <form id="customForm">
+            <label>CPU Burst (ms)</label>
+            <input type="number" name="burst_time" min="2" value="20" required />
+            <label>Priority (lower runs faster)</label>
+            <input type="number" name="priority" min="0" max="10" value="3" />
+            <label>Memory Pages</label>
+            <input type="number" name="memory_pages" min="4" value="12" />
+            <label class="checkbox">
+              <input type="checkbox" name="io_bound" />
+              I/O bound
+            </label>
+            <button type="submit" class="primary full">Add Process</button>
+          </form>
+        </article>
+        <article class="card">
+          <h2>Quick Tools</h2>
+          <button id="randomBtn" class="ghost full">Add Random Process</button>
+          <div class="workload-group">
+            <button data-intensity="light" class="holo">Light Load</button>
+            <button data-intensity="medium" class="holo">Medium Load</button>
+            <button data-intensity="heavy" class="holo">Heavy Load</button>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Recent CPU Slices</h2>
+          <div id="timeline" class="timeline"></div>
+        </article>
+      </section>
+
+      <section class="card process-table">
+        <h2>Process Table</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Priority</th>
+                <th>Burst Remaining</th>
+                <th>State</th>
+                <th>Memory (pages)</th>
+              </tr>
+            </thead>
+            <tbody id="processTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid two">
+        <article class="card">
+          <h2>System Performance</h2>
+          <div id="performanceMetrics" class="metrics-grid"></div>
+        </article>
+        <article class="card">
+          <h2>Bottleneck Detection</h2>
+          <div id="bottleneckAlerts" class="alerts-container"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+</html>
+
+
